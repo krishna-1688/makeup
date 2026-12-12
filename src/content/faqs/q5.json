@@ -1,0 +1,11 @@
+{
+  "order": 5,
+  "q": {
+    "en": "Do you travel?",
+    "ta": "பயணம் செய்வீர்களா?"
+  },
+  "a": {
+    "en": "Yes, across Tamil Nadu. Free within the base radius, then a per-km charge. Try the coverage map.",
+    "ta": "ஆம், தமிழ்நாடு முழுவதும். தூரத்திற்கு ஏற்ப கட்டணம்."
+  }
+}

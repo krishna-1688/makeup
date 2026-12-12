@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "q": {
+    "en": "Is a trial included?",
+    "ta": "டிரையல் உண்டா?"
+  },
+  "a": {
+    "en": "A trial is a separate booking so we can test finish, longevity and photos together. The fee is credited to your package if you confirm.",
+    "ta": "டிரையல் தனி முன்பதிவு. உறுதி செய்தால் கட்டணம் தொகுப்பில் கழிக்கப்படும்."
+  }
+}

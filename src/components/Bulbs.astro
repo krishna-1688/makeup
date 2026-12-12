@@ -1,0 +1,8 @@
+---
+import { archBulbs } from '../lib/arch';
+const { n = 40, class: cls = '' } = Astro.props;
+const pts = archBulbs(n);
+---
+<svg class={`bulbs ${cls}`} viewBox="0 0 100 130" aria-hidden="true" focusable="false">
+  {pts.map((p, i) => <circle class="bulb" data-i={i} cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r="1.7" />)}
+</svg>

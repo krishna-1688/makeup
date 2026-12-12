@@ -1,0 +1,19 @@
+{
+  "key": "engagement",
+  "order": 3,
+  "name": {
+    "en": "Engagement",
+    "ta": "நிச்சயதார்த்தம்"
+  },
+  "blurb": {
+    "en": "Soft, photogenic and still you.",
+    "ta": "மென்மையான, படங்களில் அழகான, நீங்களே."
+  },
+  "includes": [
+    "Makeup",
+    "Hairdo",
+    "Saree draping",
+    "Lashes",
+    "Touch-up kit"
+  ]
+}

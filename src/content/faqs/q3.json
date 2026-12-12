@@ -1,0 +1,11 @@
+{
+  "order": 3,
+  "q": {
+    "en": "What time will you arrive?",
+    "ta": "எத்தனை மணிக்கு வருவீர்கள்?"
+  },
+  "a": {
+    "en": "The planner above works it out from your muhurtham time, hair style and family count. A 6 AM muhurtham usually means arriving around 2:30 AM.",
+    "ta": "மேலே உள்ள திட்டமிடுபவர் உங்கள் முகூர்த்த நேரத்தை வைத்து கணக்கிடும்."
+  }
+}

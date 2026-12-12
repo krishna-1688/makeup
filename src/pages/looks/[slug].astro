@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ph from '../../components/Ph.astro';
+import { brand } from '../../config/brand';
+import { waUrl } from '../../lib/logic';
+export async function getStaticPaths() {
+  const looks = (await getCollection('looks')).sort((a, b) => a.data.order - b.data.order);
+  return looks.map((look, i) => ({ params: { slug: look.id }, props: { look, next: looks[(i + 1) % looks.length] } }));
+}
+const { look, next } = Astro.props;
+const d = look.data;
+const CER: Record<string, string> = { muhurtham: 'Muhurtham', reception: 'Reception', engagement: 'Engagement', nikah: 'Nikah', church: 'Church wedding', 'haldi-mehendi': 'Haldi / Mehendi' };
+const heroMod = Object.values(import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*-[0-9].jpg', { eager: true })).map((m) => m.default);
+const ogs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*-1.jpg', { eager: true });
+const og = ogs[`/src/assets/photos/${d.hero}.jpg`].default;
+const msg = `Hi ${brand.artistName}! I would like to book the "${d.name.en}" look (${CER[d.ceremony]}).`;
+---
+<Base title={`${d.name.en} · ${CER[d.ceremony]} bridal look · ${brand.studioName}`} description={`${d.name.en}: a ${d.finish} ${CER[d.ceremony].toLowerCase()} bridal look lasting ${d.longevity}. By ${brand.studioName}, ${brand.city}.`} og={og} path={`/looks/${look.id}/`}>
+  <header class="top"><a class="brandmark" href="/">{brand.studioName}</a><a class="lang" href="/#looks" style="text-decoration:none;display:grid;place-items:center">← All looks</a></header>
+  <main id="main">
+    <section class="lp-hero"><div class="wrap">
+      <div class="arch"><Ph name={d.hero} alt={`${d.name.en}, ${CER[d.ceremony]} bridal look`} loading="eager" sizes="(min-width:900px) 460px, 84vw" widths={[460, 700, 920]} pos="50% 30%" /></div>
+      <div>
+        <span class="label">{CER[d.ceremony]}</span>
+        <h1>{d.name.en}</h1>
+        <dl class="meta"><div><dt>Finish</dt><dd style="text-transform:capitalize">{d.finish}</dd></div><div><dt>Longevity</dt><dd>{d.longevity}</dd></div><div><dt>Style</dt><dd style="text-transform:capitalize">{d.style.replace('-', ' ')}</dd></div></dl>
+        <span class="label" style="margin-top:1.4rem">What we used</span>
+        <ul class="bul">{d.used.map((u) => <li>{u}</li>)}</ul>
+        <div class="btns" style="margin-top:1.8rem"><a class="btn primary" href={waUrl(msg)} target="_blank" rel="noopener">Book this look</a></div>
+      </div>
+    </div></section>
+    <section class="paper"><div class="wrap">
+      <span class="label">Gallery</span><p class="tiny" style="margin:-.4rem 0 1.4rem">Tap to enlarge. On desktop, hover for a close look.</p>
+      <div class="gal">{d.gallery.map((g, i) => <figure data-full={g}><Ph name={g} alt={`${d.name.en}, image ${i + 1}`} sizes="(min-width:900px) 33vw, 50vw" widths={[400, 700, 1000, 1400]} /><span class="loupe"></span></figure>)}</div>
+    </div></section>
+    <section class="night" style="text-align:center"><div class="wrap">
+      <span class="label">Next look</span>
+      <h2><a href={`/looks/${next.id}/`} style="text-decoration:none">{next.data.name.en} →</a></h2>
+    </div></section>
+  </main>
+  <div class="lb" id="lb" role="dialog" aria-label="Enlarged photo"><button type="button" aria-label="Close">×</button><img alt="" /></div>
+  <footer><div class="wrap"><div class="sign">{brand.signature}</div><p class="tiny">Sample studio for demo. <a href="/credits">Photo credits</a></p></div></footer>
+  <script>
+    const lb = document.getElementById('lb')!, lbi = lb.querySelector('img')!;
+    document.querySelectorAll<HTMLElement>('.gal figure').forEach((f) => {
+      const img = f.querySelector('img')!, loupe = f.querySelector<HTMLElement>('.loupe')!;
+      const fine = matchMedia('(pointer: fine)').matches;
+      if (fine) {
+        f.addEventListener('pointerenter', () => { loupe.style.display = 'block'; loupe.style.backgroundImage = `url(${img.currentSrc || img.src})`; });
+        f.addEventListener('pointerleave', () => (loupe.style.display = 'none'));
+        f.addEventListener('pointermove', (e) => { const r = f.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, z = 2.4;
+          loupe.style.left = x - 75 + 'px'; loupe.style.top = y - 75 + 'px'; loupe.style.backgroundSize = `${r.width * z}px ${r.height * z}px`; loupe.style.backgroundPosition = `${-(x * z - 75)}px ${-(y * z - 75)}px`; });
+      }
+      f.addEventListener('click', () => { lbi.src = img.currentSrc || img.src; lbi.alt = img.alt; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb || (e.target as HTMLElement).tagName === 'BUTTON') lb.classList.remove('open'); });
+    addEventListener('keydown', (e) => e.key === 'Escape' && lb.classList.remove('open'));
+  </script>
+</Base>

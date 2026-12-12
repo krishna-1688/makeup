@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand } from '../config/brand';
+---
+<Base title={`Not found · ${brand.studioName}`} description="This page could not be found." path="/404/">
+  <main id="main" class="nf"><div><div class="sign" style="font-family:var(--f-sign);font-size:3rem;color:var(--turmeric)">{brand.signature}</div><h1 style="margin:1rem 0 1.6rem">This look is still in the <em>mirror</em>.</h1><a class="btn primary" href="/#looks">Back to looks</a></div></main>
+</Base>

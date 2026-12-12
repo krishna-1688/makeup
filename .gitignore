@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.scratch/
+test-results/
+playwright-report/
+mitra-dist.zip
+.env*
+# raw downloads and hand-saved placeholder photos (not licensed for publishing)
+src/assets/photos/candidates/
+src/assets/photos/cand2/
+src/assets/photos/cand3/
+src/assets/photos/PHOTO-NOTES.md
+src/assets/photos/getting-ready-*.jpg
+src/assets/photos/look-*.jpg
+src/assets/photos/process-eyeshadow-brush.jpg
+src/assets/photos/process-lipstick-application.jpg
+src/assets/photos/process-tamil-bride-getting-ready.jpg

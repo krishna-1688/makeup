@@ -1,0 +1,38 @@
+{
+  "order": 3,
+  "name": {
+    "en": "Peach silk, dewy",
+    "ta": "பீச் பட்டு, பளபளப்பு"
+  },
+  "ceremony": "engagement",
+  "finish": "dewy",
+  "style": "natural",
+  "longevity": "6 hrs",
+  "tags": [
+    "Dewy",
+    "Light on skin",
+    "Everyday you"
+  ],
+  "used": [
+    "Skin-prep serum",
+    "Skin-tint base",
+    "Cream blush",
+    "Brow gel",
+    "Tinted lip balm"
+  ],
+  "colourFamilies": [
+    "peach",
+    "pink",
+    "green",
+    "yellow"
+  ],
+  "hero": "peach-silk-1",
+  "gallery": [
+    "peach-silk-1",
+    "peach-silk-2",
+    "peach-silk-3",
+    "peach-silk-4",
+    "peach-silk-5",
+    "peach-silk-6"
+  ]
+}

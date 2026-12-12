@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand } from '../config/brand';
+import credits from '../content/credits.json';
+---
+<Base title={`Photo credits · ${brand.studioName}`} description="Credits for the sample photographs used on this demo site." path="/credits/">
+  <main id="main" class="paper" style="min-height:100svh"><div class="wrap" style="padding-top:6rem;max-width:52rem">
+    <a href="/" class="tiny">← Back</a>
+    <h1 style="margin:1rem 0">Photo <em>credits</em></h1>
+    <p class="lede">Sample photographs on this demo come from Wikimedia Commons under open licences (CC0, public domain, CC BY, CC BY-SA). Crops are adjusted for layout. Replace all of them with the artist's own work.</p>
+    <ul style="padding:0;list-style:none;margin-top:2rem">
+      {credits.map((c) => <li style="padding:.7rem 0;border-top:1px solid #b97a6a55;font-size:.9rem"><a href={c.url} rel="noopener" target="_blank">{c.title}</a><br /><span class="tiny">{c.name} · {c.licence} · {c.source}</span></li>)}
+    </ul>
+  </div></main>
+</Base>

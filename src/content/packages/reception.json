@@ -1,0 +1,20 @@
+{
+  "key": "reception",
+  "order": 2,
+  "name": {
+    "en": "Reception",
+    "ta": "வரவேற்பு"
+  },
+  "blurb": {
+    "en": "Camera-ready glam for the evening.",
+    "ta": "மாலைக்கான கேமரா தயார் கிளாம்."
+  },
+  "includes": [
+    "Makeup",
+    "Hairdo",
+    "Saree draping",
+    "Jewellery setting",
+    "Lashes",
+    "Touch-up kit"
+  ]
+}

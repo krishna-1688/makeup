@@ -1,0 +1,38 @@
+{
+  "order": 1,
+  "name": {
+    "en": "Temple gold, soft matte",
+    "ta": "கோவில் தங்கம், மென்மையான மேட்"
+  },
+  "ceremony": "muhurtham",
+  "finish": "satin",
+  "style": "soft-glam",
+  "longevity": "8+ hours",
+  "tags": [
+    "Satin-matte",
+    "8 hr wear",
+    "Temple jewellery"
+  ],
+  "used": [
+    "Hydrating primer",
+    "Long-wear base",
+    "Cream contour",
+    "Waterproof kajal",
+    "Setting spray"
+  ],
+  "colourFamilies": [
+    "red",
+    "maroon",
+    "gold",
+    "green"
+  ],
+  "hero": "temple-gold-1",
+  "gallery": [
+    "temple-gold-1",
+    "temple-gold-2",
+    "temple-gold-3",
+    "temple-gold-4",
+    "temple-gold-5",
+    "temple-gold-6"
+  ]
+}

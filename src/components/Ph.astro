@@ -1,0 +1,9 @@
+---
+import { Picture } from 'astro:assets';
+interface Props { name: string; alt: string; sizes?: string; class?: string; loading?: 'eager' | 'lazy'; widths?: number[]; pos?: string; style?: string; id?: string }
+const { name, alt, sizes = '(min-width:900px) 40vw, 90vw', class: cls = '', loading = 'lazy', widths = [400, 700, 1000, 1400], pos = '50% 40%', style = '', id } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*-[0-9].jpg', { eager: true });
+const img = all[`/src/assets/photos/${name}.jpg`]?.default;
+if (!img) throw new Error(`Photo not found: ${name}`);
+---
+<Picture src={img} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={widths} sizes={sizes} loading={loading} decoding={loading === 'eager' ? 'sync' : 'async'} id={id} class={cls} style={`object-position:${pos};${style}`} />

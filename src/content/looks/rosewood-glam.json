@@ -1,0 +1,38 @@
+{
+  "order": 2,
+  "name": {
+    "en": "Rosewood evening glam",
+    "ta": "ரோஸ்வுட் மாலை கிளாம்"
+  },
+  "ceremony": "reception",
+  "finish": "matte",
+  "style": "full-glam",
+  "longevity": "10 hrs, flash-tested",
+  "tags": [
+    "Matte",
+    "Flash-tested",
+    "Sculpted eyes"
+  ],
+  "used": [
+    "Mattifying primer",
+    "HD or airbrush base",
+    "Soft-focus powder",
+    "Strip lashes",
+    "Lip liner and stain"
+  ],
+  "colourFamilies": [
+    "pink",
+    "beige",
+    "gold",
+    "blue"
+  ],
+  "hero": "rosewood-glam-1",
+  "gallery": [
+    "rosewood-glam-1",
+    "rosewood-glam-2",
+    "rosewood-glam-3",
+    "rosewood-glam-4",
+    "rosewood-glam-5",
+    "rosewood-glam-6"
+  ]
+}

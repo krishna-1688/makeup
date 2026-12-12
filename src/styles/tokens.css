@@ -1,0 +1,34 @@
+@import '@fontsource-variable/bodoni-moda/index.css';
+@import '@fontsource-variable/bodoni-moda/wght-italic.css';
+@import '@fontsource-variable/albert-sans/index.css';
+@import '@fontsource/pinyon-script/400.css';
+@import '@fontsource/noto-serif-tamil/500.css';
+@import '@fontsource/anek-tamil/400.css';
+@import '@fontsource/anek-tamil/500.css';
+
+:root {
+  --kajal: #1C1614;
+  --sandal: #F3E7D7;
+  --jasmine: #FBF8F1;
+  --kumkum: #9E1B32;
+  --turmeric: #D9A21B;
+  --rose-oxide: #B97A6A;
+  --dawn-0: #2A2F3A; --dawn-1: #5B4A55; --dawn-2: #C98B6B; --dawn-3: #F3E7D7;
+
+  --f-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Noto Serif Tamil', serif;
+  --f-text: 'Albert Sans Variable', 'Albert Sans', 'Anek Tamil', system-ui, sans-serif;
+  --f-sign: 'Pinyon Script', cursive;
+
+  --ease-drape: cubic-bezier(.34, 1.26, .5, 1);
+  --ease-blend: cubic-bezier(.22, .61, .36, 1);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --maxw: 78rem;
+}
+html[lang='ta'] {
+  --f-display: 'Noto Serif Tamil', 'Bodoni Moda Variable', serif;
+  --f-text: 'Anek Tamil', 'Albert Sans Variable', system-ui, sans-serif;
+  font-size: 115%;
+}
+::selection { background: color-mix(in srgb, var(--turmeric) 40%, transparent); }
+:focus-visible { outline: 2px solid var(--kumkum); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

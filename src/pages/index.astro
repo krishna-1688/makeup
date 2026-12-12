@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+import Bulbs from '../components/Bulbs.astro';
+import { brand } from '../config/brand';
+import { waUrl } from '../lib/logic';
+import heroImg from '../assets/photos/temple-gold-1.jpg';
+import credits from '../content/credits.json';
+
+const looks = (await getCollection('looks')).sort((a, b) => a.data.order - b.data.order);
+const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const notes = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+const areas = (await getCollection('serviceAreas')).sort((a, b) => (a.id === 'trichy' ? -1 : b.id === 'trichy' ? 1 : a.data.name.en.localeCompare(b.data.name.en)));
+const booked = (await getCollection('bookedDates')).flatMap((e) => e.data.dates);
+const CER: Record<string, string> = { muhurtham: 'Muhurtham', reception: 'Reception', engagement: 'Engagement', nikah: 'Nikah', church: 'Church wedding', 'haldi-mehendi': 'Haldi / Mehendi' };
+const moments = [
+  ['3:30', 'Skin prep', 'Hydration first, so the base stays calm through 5 hours of rituals.', 'process-1'],
+  ['4:00', 'Base', 'Sweat-resistant, flash-tested base. No grey cast in photos.', 'process-2'],
+  ['4:40', 'Eyes', 'Defined to read from the last row of the hall.', 'process-3'],
+  ['5:15', 'Hair & jasmine', 'Pinned to hold the weight of the flowers and the jadai.', 'process-4'],
+  ['5:45', 'Saree draping', 'Pleats that survive sitting, standing and walking around the fire.', 'process-5'],
+  ['6:15', 'Jewellery setting', 'Every piece placed so nothing pulls or slips.', 'process-6'],
+  ['6:40', 'Touch-up kit', 'A small kit handed to your sister for the rest of the day.', 'process-7'],
+  ['7:00', 'Muhurtham', 'Camera-ready, all bulbs lit, and entirely yourself.', 'temple-gold-1'],
+];
+// stylised Tamil Nadu outline (hand-drawn from rough lat/lng, not a traced map)
+const outline: [number, number][] = [[79.1,13.5],[80.3,13.5],[80.3,12.6],[80.0,11.8],[79.85,10.8],[79.9,10.3],[79.3,9.3],[78.5,8.9],[78.1,8.1],[77.5,8.1],[77.2,8.5],[77.3,9.3],[77.2,9.9],[77.0,10.5],[76.5,10.9],[76.3,11.4],[76.8,11.8],[77.7,12.3],[78.3,12.9],[78.7,13.3]];
+const px = (lng: number) => ((lng - 76.0) / 4.5) * 100, py = (lat: number) => ((13.8 - lat) / 5.9) * 100;
+const poly = outline.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
+const labels: Record<string, [number, number, string]> = { trichy: [-1, 5.4, 'end'], thanjavur: [1.5, 4.6, 'start'], kumbakonam: [3, 0.2, 'start'] };
+const data = {
+  brand: { digits: brand.whatsappDigits, studio: brand.studioName, artist: brand.artistName, base: brand.base, travel: brand.travel, early: brand.earlyMorning, planner: brand.planner, prices: brand.prices },
+  looks: looks.map((l) => ({ id: l.id, name: l.data.name.en, ceremony: l.data.ceremony, style: l.data.style, finish: l.data.finish, colourFamilies: l.data.colourFamilies })),
+  areas: areas.map((a) => ({ id: a.id, name: a.data.name, lat: a.data.lat, lng: a.data.lng })),
+  booked,
+};
+---
+<Base title={`${brand.studioName} · Bridal makeup & hair in ${brand.city}, Tamil Nadu`} description={`Bridal makeup and hair artist in ${brand.city}, travelling across Tamil Nadu. Plan your muhurtham morning, check your date and book on WhatsApp.`} og={heroImg} path="/">
+  <script type="application/json" id="data" set:html={JSON.stringify(data)}></script>
+  <div class="progress" aria-hidden="true">{Array.from({ length: 16 }).map(() => <i />)}</div>
+  <header class="top">
+    <a class="brandmark" href="/">{brand.studioName}</a>
+    <nav aria-label="Main"><a href="#looks" data-t="Looks">Looks</a><a href="#story" data-t="The morning">The morning</a><a href="#planner" data-t="Planner">Planner</a><a href="#packages" data-t="Packages">Packages</a><a href="#date" data-t="Check date">Check date</a></nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">தமிழ்</button>
+  </header>
+
+  <div class="loader" id="loader" aria-hidden="true"><div class="ring"><div class="arc"></div><Bulbs n={36} /></div></div>
+
+  <main id="main">
+  <!-- 2 HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-txt">
+        <span class="label" data-t="Bridal makeup & hair">Bridal makeup &amp; hair</span>
+        <h1 data-t="Your face, on your <em>biggest</em> morning."><span class="rise"><span style="--d:0">Your face,</span></span><span class="rise"><span style="--d:1">on your <em>biggest</em></span></span><span class="rise"><span style="--d:2">morning.</span></span></h1>
+        <p class="sub" data-t={`Bridal makeup & hair · ${brand.city} · across Tamil Nadu`}>Bridal makeup &amp; hair · {brand.city} · across Tamil Nadu</p>
+        <div class="btns"><a class="btn primary" href="#date" data-t="Check my date">Check my date</a><a class="btn ghost" href="#looks" data-t="See bridal looks">See bridal looks</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="mirror" id="mirror"><Bulbs n={44} /><div class="arch blend" id="heroArch"><Ph name="temple-gold-1" alt="Bride in temple jewellery with jasmine garlands, eyes lowered, hands joined" loading="eager" sizes="(min-width:900px) 34vw, 88vw" widths={[480, 720, 960, 1200]} pos="50% 30%" /></div></div>
+        <div class="sign">{brand.signature}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 LOOKS -->
+  <section class="paper" id="looks"><div class="wrap">
+    <span class="label" data-t="Signature looks">Signature looks</span>
+    <h2 data-t="Looks, by <em>ceremony</em>">Looks, by <em>ceremony</em></h2>
+    <p class="lede" style="margin-top:1rem" data-t="Every ceremony has its own light, its own hours and its own face. Pick yours.">Every ceremony has its own light, its own hours and its own face. Pick yours.</p>
+    <div class="chips" role="group" aria-label="Filter looks by ceremony" style="margin-top:1.6rem">
+      <button class="chip" aria-pressed="true" data-f="all" data-t="All">All</button>
+      {Object.entries(CER).map(([k, v]) => <button class="chip" aria-pressed="false" data-f={k} data-t={v}>{v}</button>)}
+    </div>
+    <div class="rail" id="rail">
+      {looks.map((l) => (
+        <a class="card" href={`/looks/${l.id}`} data-c={l.data.ceremony}>
+          <div class="arch"><Ph name={l.data.hero} alt={`${l.data.name.en}, a ${CER[l.data.ceremony]} bridal look`} sizes="300px" widths={[300, 600]} /></div>
+          <h3 data-en={l.data.name.en} data-ta={l.data.name.ta}>{l.data.name.en}</h3>
+          <div class="tags">{l.data.tags.map((t) => <span>{t}</span>)}</div>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <!-- 4 STORY -->
+  <section class="story" id="story" aria-label="Muhurtham Morning">
+    <div class="story-pin" id="pin">
+      <div class="hd" data-t="Muhurtham Morning">Muhurtham Morning</div>
+      <div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>{Array.from({ length: 12 }).map((_, i) => <line x1="50" y1="6" x2="50" y2={i % 3 ? 10 : 13} stroke="currentColor" stroke-width="1.5" transform={`rotate(${i * 30} 50 50)`} />)}<line id="hHand" x1="50" y1="50" x2="50" y2="28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line id="mHand" x1="50" y1="50" x2="50" y2="14" stroke="var(--turmeric)" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="var(--turmeric)"/></svg></div>
+      <div class="edge" id="edge" aria-hidden="true">{moments.map(() => <i />)}</div>
+      {moments.map(([t, h, line, img], i) => (
+        <article class="moment" data-i={i}>
+          <div class="arch blend"><Ph name={img} alt={`${h} during the bridal morning`} sizes="(min-width:900px) 30vw, 60vw" widths={[400, 700, 1000]} /></div>
+          <div class="tx"><div class="time">{t} <span class="tiny">{Number(t.split(':')[0]) < 7 || t === '7:00' ? 'AM' : ''}</span></div><h3 data-t={h}>{h}</h3><p data-t={line}>{line}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5 LIGHT TEST -->
+  <section class="night" id="light"><div class="wrap lt">
+    <div>
+      <span class="label" data-t="Light test">Light test</span>
+      <h2 data-t="One look, <em>four</em> lights">One look, <em>four</em> lights</h2>
+      <p class="lede" style="margin-top:1rem" data-t="Every look is checked under all four, because your photos are forever.">Every look is checked under all four, because your photos are forever.</p>
+      <div class="lt-mode" role="group" aria-label="Lighting">
+        <button aria-pressed="true" data-m="day" data-t="Daylight">Daylight</button><button aria-pressed="false" data-m="mandapam" data-t="Mandapam yellow light">Mandapam yellow light</button><button aria-pressed="false" data-m="flash" data-t="Camera flash">Camera flash</button><button aria-pressed="false" data-m="night" data-t="Night reception">Night reception</button>
+      </div>
+      <p class="tiny" data-t="Simulated preview">Simulated preview</p>
+    </div>
+    <div class="lt-img"><div class="arch"><Ph name="temple-gold-1" alt="The same bridal look previewed under different lights" id="ltimg" sizes="380px" widths={[380, 760]} pos="50% 30%" /></div><div class="ov" id="ltov"></div><span class="badge-sim" data-t="Simulated preview">Simulated preview</span></div>
+  </div></section>
+
+  <!-- 6 QUIZ -->
+  <section class="paper" id="quiz"><div class="wrap">
+    <span class="label" data-t="Find your look">Find your look</span>
+    <h2 style="margin-bottom:2rem" data-t="Four taps to <em>your</em> look">Four taps to <em>your</em> look</h2>
+    <div class="tool" id="quizBox" aria-live="polite"></div>
+    <div id="quizResults" hidden>
+      {looks.map((l) => <div class="res-card" data-look={l.id} hidden><div class="arch"><Ph name={l.data.hero} alt={l.data.name.en} sizes="240px" widths={[240, 480]} /></div></div>)}
+    </div>
+  </div></section>
+
+  <!-- 7 PLANNER -->
+  <section id="planner"><div class="wrap">
+    <span class="label" data-t="Bridal morning planner">Bridal morning planner</span>
+    <h2 style="margin-bottom:.8rem" data-t="Plan your <em>morning</em>">Plan your <em>morning</em></h2>
+    <p class="lede" style="margin-bottom:2rem" data-t="Tell me the muhurtham time. I will tell you when I arrive.">Tell me the muhurtham time. I will tell you when I arrive.</p>
+    <div class="tool">
+      <form class="f" id="plan" novalidate>
+        <div class="two"><label><span data-t="Muhurtham time">Muhurtham time</span><input type="time" id="pTime" value="07:30" required /></label>
+        <label><span data-t="Ceremony">Ceremony</span><select id="pCer">{Object.entries(CER).map(([k, v]) => <option value={k}>{v}</option>)}</select></label></div>
+        <div class="two"><label><span data-t="Venue city">Venue city</span><select id="pCity">{areas.map((a) => <option value={a.id}>{a.data.name.en}</option>)}</select></label>
+        <label><span data-t="Family who also need makeup">Family who also need makeup</span><select id="pFam">{[0,1,2,3,4,5,6].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select></label></div>
+        <label><span data-t="Hair style">Hair style</span><select id="pHair"><option value="simple">Simple (open or half-tie)</option><option value="bun">Bun with flowers</option><option value="jadai" selected>Jadai or long braid</option><option value="elaborate">Elaborate (jadai with layered jewellery)</option></select></label>
+      </form>
+      <ol class="tl" id="tl" aria-live="polite"></ol>
+      <div class="note" id="pNote" hidden></div>
+      <div class="btns" style="margin-top:1rem"><a class="btn primary" id="pSend" href="#" target="_blank" rel="noopener" data-t="Send this timeline on WhatsApp">Send this timeline on WhatsApp</a></div>
+    </div>
+  </div></section>
+
+  <!-- 8 PACKAGES -->
+  <section class="paper" id="packages"><div class="wrap">
+    <span class="label" data-t="Packages">Packages</span>
+    <h2 data-t="Choose your <em>morning</em>">Choose your <em>morning</em></h2>
+    <div class="seg" role="group" aria-label="Makeup type"><button aria-pressed="true" data-k="hd" data-t="HD makeup">HD makeup</button><button aria-pressed="false" data-k="airbrush" data-t="Airbrush">Airbrush</button></div>
+    <p class="tiny" id="kdesc" style="max-width:34rem" data-t="HD: a skin-like, camera-ready finish applied by hand. Great for most skins.">HD: a skin-like, camera-ready finish applied by hand. Great for most skins.</p>
+    <div class="pk">
+      {packages.map((p) => (
+        <article class="pkg drape" data-p={p.data.key}>
+          <h3 data-en={p.data.name.en} data-ta={p.data.name.ta}>{p.data.name.en}</h3>
+          <div class="price"><small data-t="Starting from">Starting from</small><span class="amt">₹{brand.prices[p.data.key].hd.toLocaleString('en-IN')}</span></div>
+          <p class="tiny" style="opacity:.85" data-en={p.data.blurb.en} data-ta={p.data.blurb.ta}>{p.data.blurb.en}</p>
+          <ul class="bul">{p.data.includes.map((x) => <li data-t={x}>{x}</li>)}</ul>
+          <a class="btn primary" href="#enquiry" data-pkg={p.data.name.en} data-t="Enquire">Enquire</a>
+        </article>
+      ))}
+    </div>
+    <p class="tiny" style="margin-top:1.4rem" data-t="Sample prices, set by each artist">Sample prices, set by each artist</p>
+  </div></section>
+
+  <!-- 9 TRAVEL -->
+  <section id="travel"><div class="wrap map">
+    <div>
+      <span class="label" data-t="Travel & coverage">Travel &amp; coverage</span>
+      <h2 data-t="I come to <em>you</em>">I come to <em>you</em></h2>
+      <p class="lede" style="margin:1rem 0 1.4rem" data-t={`Based in ${brand.city}, travelling across Tamil Nadu. Pick your town.`}>Based in {brand.city}, travelling across Tamil Nadu. Pick your town.</p>
+      <label class="f" style="display:grid;gap:.3rem;max-width:20rem"><span class="tiny" data-t="Your town">Your town</span><select id="tTown" class="f">{areas.map((a) => <option value={a.id}>{a.data.name.en}</option>)}</select></label>
+      <div style="margin-top:1.6rem"><div class="bigno" id="tKm">–</div><div class="tiny" data-t="km from base (road estimate)">km from base (road estimate)</div></div>
+      <div style="margin-top:1rem"><div class="bigno" id="tCh">–</div><div class="tiny" data-t="estimated travel charge">estimated travel charge</div></div>
+      <p class="tiny" style="margin-top:1rem">{brand.travel.destinationNote}</p>
+    </div>
+    <svg viewBox="0 0 114 105" role="img" aria-label="Stylised map of Tamil Nadu with service towns">
+      <polygon class="tn" points={poly} />
+      {areas.map((a) => { const [dx, dy, an] = labels[a.id] ?? [3, 1, 'start']; return <g><circle class="town" data-id={a.id} cx={px(a.data.lng).toFixed(1)} cy={py(a.data.lat).toFixed(1)} r={a.id === 'trichy' ? 2.6 : 2} tabindex="0" role="button" aria-label={a.data.name.en} /><text x={(px(a.data.lng) + dx).toFixed(1)} y={(py(a.data.lat) + dy).toFixed(1)} text-anchor={an}>{a.data.name.en}</text></g>; })}
+    </svg>
+  </div></section>
+
+  <!-- 10 DATE -->
+  <section class="paper" id="date"><div class="wrap">
+    <span class="label" data-t="Check my date">Check my date</span>
+    <h2 data-t="Is your date <em>free?</em>">Is your date <em>free?</em></h2>
+    <div class="seg" role="group" aria-label="Booking type" style="margin-top:1.4rem"><button aria-pressed="true" data-mode="Wedding" data-t="Wedding">Wedding</button><button aria-pressed="false" data-mode="Trial" data-t="Trial">Trial</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><s style="text-decoration-color:var(--kumkum)">12</s> <span data-t="Booked">Booked</span></span><span data-t="Tap a free date to enquire">Tap a free date to enquire</span></div>
+    <div class="btns" style="justify-content:center;margin-top:1.4rem"><a class="btn primary" href="#enquiry" id="dateGo" data-t="Enquire for this date">Enquire for this date</a></div>
+    <p class="tiny" style="text-align:center;margin-top:.8rem" data-t="Sample calendar. The real one is updated by the artist.">Sample calendar. The real one is updated by the artist.</p>
+  </div></section>
+
+  <!-- 11 HYGIENE -->
+  <section class="night" id="hygiene"><div class="wrap">
+    <span class="label" data-t="Hygiene & kit promise">Hygiene &amp; kit promise</span>
+    <h2 data-t="Clean hands, <em>clean</em> brushes">Clean hands, <em>clean</em> brushes</h2>
+    <div class="hy">
+      <div><svg viewBox="0 0 64 64"><path d="M20 56V30l6-18 6 18v26M26 12v-6M44 56V36M38 36h12M41 56h6"/></svg><h3 data-t="Sanitised brushes">Sanitised brushes</h3><p data-t="Every brush is cleaned and sanitised between clients.">Every brush is cleaned and sanitised between clients.</p></div>
+      <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18"/><path d="M20 32h24M32 20v24" opacity=".6"/><path d="M12 12l6 6M52 12l-6 6"/></svg><h3 data-t="Disposable applicators">Disposable applicators</h3><p data-t="Wands, sponges and spatulas are single-use. Nothing is double-dipped.">Wands, sponges and spatulas are single-use. Nothing is double-dipped.</p></div>
+      <div><svg viewBox="0 0 64 64"><rect x="14" y="24" width="36" height="24" rx="2"/><path d="M22 24v-6h20v6M32 30v12M26 36h12"/></svg><h3 data-t="Patch test on request">Patch test on request</h3><p data-t="Sensitive skin? Ask for a patch test before your trial.">Sensitive skin? Ask for a patch test before your trial.</p></div>
+      <div><svg viewBox="0 0 64 64"><path d="M32 54C16 44 12 30 20 20c5-6 12-4 12 2 0-6 7-8 12-2 8 10 4 24-12 34z"/></svg><h3 data-t="Products suited to your skin">Products suited to your skin</h3><p data-t="We choose products for your skin and your climate, not the other way round.">We choose products for your skin and your climate, not the other way round.</p></div>
+    </div>
+    <div class="pl" aria-label="Products I trust">{brand.products.map((p) => <span>{p}</span>)}</div>
+  </div></section>
+
+  <!-- 12 BEFORE/AFTER + 13 LOVE -->
+  <section class="paper" id="love"><div class="wrap">
+    <span class="label" data-t="Before & after">Before &amp; after</span>
+    <h2 data-t="Your <em>real</em> transformation">Your <em>real</em> transformation</h2>
+    <div class="ba-ph" id="ba"><p style="font-family:var(--f-display);font-size:1.4rem;margin-bottom:.4rem" data-t="Your real before/after goes here (with your bride's permission)">Your real before/after goes here (with your bride's permission)</p><p class="tiny" data-t="The slider is built and ready. Stock photos can never be a true before/after, so none is faked.">The slider is built and ready. Stock photos can never be a true before/after, so none is faked.</p></div>
+    <hr class="rule" style="margin:4rem 0 3rem" />
+    <span class="label" data-t="Love notes">Love notes</span>
+    <h2 data-t="Notes from <em>brides</em>">Notes from <em>brides</em></h2>
+    <div class="notes" style="margin-top:2rem">{notes.map((n) => <blockquote class="note-c" style="margin-block:0"><span data-en={n.data.text.en} data-ta={n.data.text.ta}>{n.data.text.en}</span><cite>{n.data.name} · {n.data.place}</cite></blockquote>)}</div>
+    <p class="tiny" data-t="Sample reviews for demo">Sample reviews for demo</p>
+  </div></section>
+
+  <!-- 14 FAQ -->
+  <section id="faq"><div class="wrap" style="max-width:52rem">
+    <span class="label" data-t="Questions">Questions</span>
+    <h2 style="margin-bottom:2rem" data-t="Before you <em>ask</em>">Before you <em>ask</em></h2>
+    {faqs.map((f) => <details><summary data-en={f.data.q.en} data-ta={f.data.q.ta}>{f.data.q.en}</summary><p data-en={f.data.a.en} data-ta={f.data.a.ta}>{f.data.a.en}</p></details>)}
+  </div></section>
+
+  <!-- 15 IG -->
+  <section class="paper" style="padding-block:3rem"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap"><h2 style="font-size:1.8rem" data-t="On <em>Instagram</em>">On <em>Instagram</em></h2><a class="btn ghost" href={`https://instagram.com/${brand.instagram}`} target="_blank" rel="noopener" data-t="Follow the work">Follow the work</a></div>
+    <div class="ig">{['temple-gold-3', 'rosewood-glam-1', 'peach-silk-1', 'marigold-haldi-1', 'ivory-kohl-2', 'temple-gold-5'].map((n) => <div><Ph name={n} alt="Sample portfolio frame" sizes="(min-width:800px) 16vw, 33vw" widths={[200, 400]} /></div>)}</div>
+  </div></section>
+
+  <!-- 16 ENQUIRY -->
+  <section class="night" id="enquiry"><div class="wrap">
+    <span class="label" data-t="Enquiry">Enquiry</span>
+    <h2 style="margin-bottom:2rem" data-t="Tell me about <em>your</em> day">Tell me about <em>your</em> day</h2>
+    <div class="tool" style="color:var(--kajal)">
+      <div class="dots" id="eDots"><i class="on"></i><i></i><i></i></div>
+      <form class="f" id="enq" novalidate>
+        <div data-s="0"><label><span data-t="Your name">Your name</span><input id="eName" autocomplete="name" required /></label><label style="margin-top:1rem"><span data-t="Phone / WhatsApp">Phone / WhatsApp</span><input id="ePhone" type="tel" inputmode="tel" autocomplete="tel" required /></label></div>
+        <div data-s="1" hidden><div class="two"><label><span data-t="Wedding date">Wedding date</span><input id="eDate" type="date" /></label><label><span data-t="City / venue">City / venue</span><input id="eCity" /></label></div><label style="margin-top:1rem"><span data-t="Ceremonies">Ceremonies</span><input id="eCer" placeholder="Muhurtham, reception…" /></label></div>
+        <div data-s="2" hidden><label><span data-t="Style you like">Style you like</span><select id="eStyle"><option>Natural</option><option>Soft glam</option><option>Full glam</option><option>Not sure yet</option></select></label><label style="margin-top:1rem"><span data-t="How did you find me?">How did you find me?</span><select id="eHow"><option>Instagram</option><option>Google</option><option>Friend or family</option><option>Another bride</option></select></label></div>
+        <p class="note" id="eErr" hidden role="alert"></p>
+        <div class="btns"><button type="button" class="btn ghost" id="eBack" hidden data-t="Back" style="color:var(--kajal);border-color:var(--kajal)">Back</button><button type="submit" class="btn primary" id="eNext" data-t="Next">Next</button></div>
+      </form>
+    </div>
+  </div></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="sign">{brand.signature}</div>
+      <h2>{brand.studioName}</h2>
+      <p>{brand.city}, {brand.region}</p>
+      <p><a href={waUrl('Hi! I would like to enquire about bridal makeup.')} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a> · <a href={`https://instagram.com/${brand.instagram}`} target="_blank" rel="noopener">Instagram</a></p>
+      <p class="tiny" style="margin-top:1.6rem" data-t="Sample studio for demo. Sample photographs, prices, reviews and dates.">Sample studio for demo. Sample photographs, prices, reviews and dates.</p>
+      <p class="tiny">Sample photographs by {[...new Set(credits.map((c) => c.name))].slice(0, 4).join(', ')} and others, via Wikimedia Commons. Replace with your own work. <a href="/credits">Full credits</a></p>
+    </div>
+  </footer>
+  <nav class="sticky" id="sticky" aria-label="Quick actions"><a href="#date" data-t="Check date">Check date</a><a class="wa" id="stWa" href={waUrl('Hi! I would like to enquire about bridal makeup.')} target="_blank" rel="noopener">WhatsApp</a></nav>
+  <script src="../scripts/main.ts"></script>
+</Base>

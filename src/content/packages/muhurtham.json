@@ -1,0 +1,21 @@
+{
+  "key": "muhurtham",
+  "order": 1,
+  "name": {
+    "en": "Muhurtham Bridal",
+    "ta": "முகூர்த்த மணப்பெண்"
+  },
+  "blurb": {
+    "en": "The full morning: skin prep to final pleat.",
+    "ta": "தோல் தயாரிப்பு முதல் கடைசி மடிப்பு வரை முழு காலை."
+  },
+  "includes": [
+    "Makeup",
+    "Hairdo",
+    "Saree draping",
+    "Jewellery setting",
+    "Flowers fixing",
+    "Lashes",
+    "Touch-up kit"
+  ]
+}

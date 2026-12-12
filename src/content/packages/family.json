@@ -1,0 +1,17 @@
+{
+  "key": "family",
+  "order": 4,
+  "name": {
+    "en": "Family add-on",
+    "ta": "குடும்ப சேர்க்கை"
+  },
+  "blurb": {
+    "en": "Per person: mother, sister, friends.",
+    "ta": "ஒருவருக்கு: அம்மா, சகோதரி, தோழிகள்."
+  },
+  "includes": [
+    "Makeup",
+    "Hairdo",
+    "Saree draping"
+  ]
+}

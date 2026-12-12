@@ -1,0 +1,11 @@
+{
+  "order": 4,
+  "q": {
+    "en": "Do you charge extra for early mornings?",
+    "ta": "அதிகாலைக்கு கூடுதல் கட்டணமா?"
+  },
+  "a": {
+    "en": "Arrivals before 5 AM carry a flat early-morning charge, shown in your planner result.",
+    "ta": "காலை 5 மணிக்கு முன் வருகைக்கு நிலையான கூடுதல் கட்டணம் உண்டு."
+  }
+}

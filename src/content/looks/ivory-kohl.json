@@ -1,0 +1,38 @@
+{
+  "order": 4,
+  "name": {
+    "en": "Ivory and kohl",
+    "ta": "ஐவரி மற்றும் கண்மை"
+  },
+  "ceremony": "nikah",
+  "finish": "satin",
+  "style": "soft-glam",
+  "longevity": "8 hrs",
+  "tags": [
+    "Satin",
+    "Defined kohl",
+    "Modest and elegant"
+  ],
+  "used": [
+    "Primer",
+    "Satin base",
+    "Kohl and soft shimmer",
+    "Cream highlight",
+    "Long-wear lip"
+  ],
+  "colourFamilies": [
+    "white",
+    "ivory",
+    "red",
+    "gold"
+  ],
+  "hero": "ivory-kohl-1",
+  "gallery": [
+    "ivory-kohl-1",
+    "ivory-kohl-2",
+    "ivory-kohl-3",
+    "ivory-kohl-4",
+    "ivory-kohl-5",
+    "ivory-kohl-6"
+  ]
+}

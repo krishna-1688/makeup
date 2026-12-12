@@ -1,0 +1,38 @@
+{
+  "order": 6,
+  "name": {
+    "en": "Marigold haldi glow",
+    "ta": "மஞ்சள் ஹல்தி ஒளி"
+  },
+  "ceremony": "haldi-mehendi",
+  "finish": "dewy",
+  "style": "natural",
+  "longevity": "4 hrs, mess-friendly",
+  "tags": [
+    "Dewy",
+    "Light and breezy",
+    "Turmeric-proof"
+  ],
+  "used": [
+    "Barrier primer",
+    "Sheer base",
+    "Cream bronzer",
+    "Waterproof mascara",
+    "Gloss"
+  ],
+  "colourFamilies": [
+    "yellow",
+    "orange",
+    "green",
+    "pink"
+  ],
+  "hero": "marigold-haldi-1",
+  "gallery": [
+    "marigold-haldi-1",
+    "marigold-haldi-2",
+    "marigold-haldi-3",
+    "marigold-haldi-4",
+    "marigold-haldi-5",
+    "marigold-haldi-6"
+  ]
+}

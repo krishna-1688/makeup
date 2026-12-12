@@ -1,0 +1,37 @@
+{
+  "order": 5,
+  "name": {
+    "en": "Veil and pearl",
+    "ta": "முக்காடு மற்றும் முத்து"
+  },
+  "ceremony": "church",
+  "finish": "satin",
+  "style": "natural",
+  "longevity": "7 hrs",
+  "tags": [
+    "Soft satin",
+    "Clean eyes",
+    "Photographs calmly"
+  ],
+  "used": [
+    "Primer",
+    "Skin-like base",
+    "Neutral palette",
+    "Lash lift",
+    "Rose lip"
+  ],
+  "colourFamilies": [
+    "white",
+    "ivory",
+    "blue"
+  ],
+  "hero": "veil-and-pearl-1",
+  "gallery": [
+    "veil-and-pearl-1",
+    "veil-and-pearl-2",
+    "veil-and-pearl-3",
+    "veil-and-pearl-4",
+    "veil-and-pearl-5",
+    "veil-and-pearl-6"
+  ]
+}
