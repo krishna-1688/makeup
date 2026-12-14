@@ -7,6 +7,7 @@ import { brand } from '../config/brand';
 import { waUrl } from '../lib/logic';
 import heroImg from '../assets/photos/temple-gold-1.jpg';
 import credits from '../content/credits.json';
+import { site } from '../data/site';
 
 const looks = (await getCollection('looks')).sort((a, b) => a.data.order - b.data.order);
 const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
@@ -40,6 +41,7 @@ const data = {
 <Base title={`${brand.studioName} · Bridal makeup & hair in ${brand.city}, Tamil Nadu`} description={`Bridal makeup and hair artist in ${brand.city}, travelling across Tamil Nadu. Plan your muhurtham morning, check your date and book on WhatsApp.`} og={heroImg} path="/">
   <script type="application/json" id="data" set:html={JSON.stringify(data)}></script>
   <div class="progress" aria-hidden="true">{Array.from({ length: 16 }).map(() => <i />)}</div>
+  <div class="for-banner" id="forBanner" hidden></div>
   <header class="top">
     <a class="brandmark" href="/">{brand.studioName}</a>
     <nav aria-label="Main"><a href="#looks" data-t="Looks">Looks</a><a href="#story" data-t="The morning">The morning</a><a href="#planner" data-t="Planner">Planner</a><a href="#packages" data-t="Packages">Packages</a><a href="#date" data-t="Check date">Check date</a></nav>
@@ -53,7 +55,7 @@ const data = {
   <section class="hero" id="top">
     <div class="wrap">
       <div class="hero-txt">
-        <span class="label" data-t="Bridal makeup & hair">Bridal makeup &amp; hair</span>
+        <span class="label" id="heroLabel" data-t="Bridal makeup & hair">Bridal makeup &amp; hair</span>
         <h1 data-t="Your face, on your <em>biggest</em> morning."><span class="rise"><span style="--d:0">Your face,</span></span><span class="rise"><span style="--d:1">on your <em>biggest</em></span></span><span class="rise"><span style="--d:2">morning.</span></span></h1>
         <p class="sub" data-t={`Bridal makeup & hair · ${brand.city} · across Tamil Nadu`}>Bridal makeup &amp; hair · {brand.city} · across Tamil Nadu</p>
         <div class="btns"><a class="btn primary" href="#date" data-t="Check my date">Check my date</a><a class="btn ghost" href="#looks" data-t="See bridal looks">See bridal looks</a></div>
@@ -139,7 +141,7 @@ const data = {
       </form>
       <ol class="tl" id="tl" aria-live="polite"></ol>
       <div class="note" id="pNote" hidden></div>
-      <div class="btns" style="margin-top:1rem"><a class="btn primary" id="pSend" href="#" target="_blank" rel="noopener" data-t="Send this timeline on WhatsApp">Send this timeline on WhatsApp</a></div>
+      <div class="btns" style="margin-top:1rem"><a class="btn primary" id="pSend" href={waUrl('Hi! Please plan my morning.')} target="_blank" rel="noopener" data-t="Send this timeline on WhatsApp">Send this timeline on WhatsApp</a></div>
     </div>
   </div></section>
 
@@ -204,12 +206,8 @@ const data = {
     <div class="pl" aria-label="Products I trust">{brand.products.map((p) => <span>{p}</span>)}</div>
   </div></section>
 
-  <!-- 12 BEFORE/AFTER + 13 LOVE -->
+  <!-- 12 LOVE (before/after hidden until real matching photos exist) -->
   <section class="paper" id="love"><div class="wrap">
-    <span class="label" data-t="Before & after">Before &amp; after</span>
-    <h2 data-t="Your <em>real</em> transformation">Your <em>real</em> transformation</h2>
-    <div class="ba-ph" id="ba"><p style="font-family:var(--f-display);font-size:1.4rem;margin-bottom:.4rem" data-t="Your real before/after goes here (with your bride's permission)">Your real before/after goes here (with your bride's permission)</p><p class="tiny" data-t="The slider is built and ready. Stock photos can never be a true before/after, so none is faked.">The slider is built and ready. Stock photos can never be a true before/after, so none is faked.</p></div>
-    <hr class="rule" style="margin:4rem 0 3rem" />
     <span class="label" data-t="Love notes">Love notes</span>
     <h2 data-t="Notes from <em>brides</em>">Notes from <em>brides</em></h2>
     <div class="notes" style="margin-top:2rem">{notes.map((n) => <blockquote class="note-c" style="margin-block:0"><span data-en={n.data.text.en} data-ta={n.data.text.ta}>{n.data.text.en}</span><cite>{n.data.name} · {n.data.place}</cite></blockquote>)}</div>
@@ -224,10 +222,10 @@ const data = {
   </div></section>
 
   <!-- 15 IG -->
-  <section class="paper" style="padding-block:3rem"><div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap"><h2 style="font-size:1.8rem" data-t="On <em>Instagram</em>">On <em>Instagram</em></h2><a class="btn ghost" href={`https://instagram.com/${brand.instagram}`} target="_blank" rel="noopener" data-t="Follow the work">Follow the work</a></div>
+  {site.instagram && <section class="paper" style="padding-block:3rem"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap"><h2 style="font-size:1.8rem" data-t="On <em>Instagram</em>">On <em>Instagram</em></h2><a class="btn ghost" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" data-t="Follow the work">Follow the work</a></div>
     <div class="ig">{['temple-gold-3', 'rosewood-glam-1', 'peach-silk-1', 'marigold-haldi-1', 'ivory-kohl-2', 'temple-gold-5'].map((n) => <div><Ph name={n} alt="Sample portfolio frame" sizes="(min-width:800px) 16vw, 33vw" widths={[200, 400]} /></div>)}</div>
-  </div></section>
+  </div></section>}
 
   <!-- 16 ENQUIRY -->
   <section class="night" id="enquiry"><div class="wrap">
@@ -251,9 +249,9 @@ const data = {
       <div class="sign">{brand.signature}</div>
       <h2>{brand.studioName}</h2>
       <p>{brand.city}, {brand.region}</p>
-      <p><a href={waUrl('Hi! I would like to enquire about bridal makeup.')} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a> · <a href={`https://instagram.com/${brand.instagram}`} target="_blank" rel="noopener">Instagram</a></p>
-      <p class="tiny" style="margin-top:1.6rem" data-t="Sample studio for demo. Sample photographs, prices, reviews and dates.">Sample studio for demo. Sample photographs, prices, reviews and dates.</p>
-      <p class="tiny">Sample photographs by {[...new Set(credits.map((c) => c.name))].slice(0, 4).join(', ')} and others, via Wikimedia Commons. Replace with your own work. <a href="/credits">Full credits</a></p>
+      <p class="contact"><a href={waUrl('Hi! I would like to enquire about bridal makeup.')} target="_blank" rel="noopener">WhatsApp</a>{site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}{site.instagram && <> · <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram</a></>}</p>
+      <p class="tiny" style="margin-top:1.6rem">Sample website by {site.sampleBy}. Your name, photos and prices go here. <a href={waUrl('Hi Krishna! I saw the sample bridal website and would like one for my studio.')} target="_blank" rel="noopener">WhatsApp me</a></p>
+      <p class="tiny">Sample studio name, prices, reviews and bride names are invented for this demo. <a href="/credits">Photo credits</a></p>
     </div>
   </footer>
   <nav class="sticky" id="sticky" aria-label="Quick actions"><a href="#date" data-t="Check date">Check date</a><a class="wa" id="stWa" href={waUrl('Hi! I would like to enquire about bridal makeup.')} target="_blank" rel="noopener">WhatsApp</a></nav>

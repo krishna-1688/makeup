@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
 const D = JSON.parse($('#data').textContent!);
+D.sampleBy = 'Krishna Kumar';
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -181,7 +182,7 @@ function renderCal() {
   for (let d = 1; d <= days; d++) { const k = ymd(cy, cm, d); const b = booked.has(k), past = k < today; h += `<button type="button" class="day ${b ? 'booked' : ''}" data-d="${k}" ${b || past ? 'disabled' : ''} aria-pressed="${k === selDate}" aria-label="${k}${b ? ' booked' : ''}">${d}</button>`; }
   $('#cal').innerHTML = h + '</div>';
   $('#cPrev').addEventListener('click', () => { cm--; if (cm < 0) { cm = 11; cy--; } renderCal(); }); $('#cNext').addEventListener('click', () => { cm++; if (cm > 11) { cm = 0; cy++; } renderCal(); });
-  $$('.day:not(:disabled)').forEach((b) => b.addEventListener('click', () => { selDate = b.dataset.d!; ($('#eDate') as HTMLInputElement).value = selDate; renderCal(); track('date', { d: selDate }); }));
+  $$('.day:not(:disabled)').forEach((b) => b.addEventListener('click', () => { selDate = b.dataset.d!; ($('#eDate') as HTMLInputElement).value = selDate; renderCal(); track('date', { d: selDate }); window.open(waUrl(`Hi ${D.brand.artist}! Is ${selDate} available for bridal makeup?`, D.brand.digits), '_blank', 'noopener'); }));
 }
 $$('.seg [data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode!; $$('.seg [data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
 
@@ -205,6 +206,17 @@ const sticky = $('#sticky'); let pastHero = false, atEnq = false;
 const upd = () => sticky.classList.toggle('show', pastHero && !atEnq);
 new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe($('#top'));
 new IntersectionObserver(([e]) => { atEnq = e.isIntersecting; upd(); }).observe($('#enquiry'));
+
+/* ---------- personalised preview (?for=Name) ---------- */
+const forRaw = new URLSearchParams(location.search).get('for') ?? '';
+const forName = forRaw.replace(/[^\p{L} .,'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+if (forName) {
+  const banner = $('#forBanner');
+  banner.textContent = `Preview made for ${forName} by ${D.sampleBy}`;
+  banner.hidden = false;
+  root.classList.add('has-banner');
+  $('#heroLabel').textContent = `${forName} · Bridal makeup`;
+}
 
 /* ---------- init ---------- */
 renderQuiz(); renderPlan(); renderCal(); updateTravel(); showStep(); if (lang === 'ta') applyLang();

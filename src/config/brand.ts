@@ -1,3 +1,5 @@
+import { site } from '../data/site';
+
 /**
  * Single source of truth for one artist. Re-skin = edit this file + swap photos + looks JSON.
  * Everything here is SAMPLE data for the demo studio.
@@ -9,14 +11,14 @@ export const brand = {
   city: 'Trichy',
   region: 'Tamil Nadu',
   tagline: 'Bridal makeup & hair',
-  domain: 'TODO_DOMAIN',
-  whatsappDigits: 'TODO_WHATSAPP_DIGITS', // country code + number, no "+", e.g. 919876543210
-  email: 'TODO_EMAIL',
-  instagram: 'TODO_INSTAGRAM', // handle without @
+  domain: new URL(site.siteUrl).host,
+  whatsappDigits: site.whatsapp,
+  email: site.email as string,
+  instagram: site.instagram as string,
   sampleMode: true,
 
   /** Base location for travel charge (haversine). Trichy city centre is a placeholder. */
-  base: { lat: 10.7905, lng: 78.7047, label: 'Trichy' }, // TODO_BASE_COORDS
+  base: { lat: 10.7905, lng: 78.7047, label: 'Trichy' }, // sample base
 
   travel: {
     freeKm: 25,
